@@ -1,0 +1,31 @@
+/* Between tracking passes the page shows only its solid ink background. */
+body:not(.quiet):not(.reduce-motion):not(:has(dialog[open]))::after,
+body:not(.quiet):not(.reduce-motion) dialog[open]::after {
+  content: '';
+  position: fixed;
+  z-index: 110;
+  pointer-events: none;
+  top: -100px;
+  left: 0;
+  right: 0;
+  height: 90px;
+  opacity: .07;
+  mix-blend-mode: screen;
+  background: linear-gradient(to bottom, transparent, rgba(241, 243, 234, .9) 45%,
+    rgba(241, 243, 234, .5) 55%, transparent);
+  animation: vhs-tracking 9s linear infinite;
+}
+
+@keyframes vhs-tracking {
+  to { transform: translateY(calc(100vh + 200px)); }
+}
+
+body:not(.quiet) :where(h1, h2, h3, .eyebrow, .site-header, .atlas-context, .footer) {
+  text-shadow: -.55px 0 rgba(239, 89, 115, .35), .65px 0 rgba(77, 210, 213, .38);
+}
+@media (prefers-reduced-motion: reduce), print, (forced-colors: active) {
+  body::after, body dialog[open]::after { display: none; }
+}
+@media print, (forced-colors: active) {
+  body:not(.quiet) :where(h1, h2, h3, .eyebrow, .site-header, .atlas-context, .footer) { text-shadow: none; }
+}

@@ -1,0 +1,64 @@
+/* The single source tile takes the same lime colour as the repeating mosaic. */
+.intro-enhanced:not(.intro-static) .intro-posters::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: var(--g);
+  opacity: var(--source-pigment, 0);
+}
+
+.intro-logo, .small-brand {
+  --logo-red: rgba(255,46,92,.55);
+  --logo-cyan: rgba(0,214,255,.5);
+  --logo-split: 4px;
+  --logo-shadows: drop-shadow(calc(-1 * var(--logo-split)) 0 0 var(--logo-red))
+    drop-shadow(var(--logo-split) 0 0 var(--logo-cyan));
+  --logo-rows: repeating-linear-gradient(to bottom, #000 0 2px, rgb(0 0 0 / 78%) 2px 3px);
+}
+.intro-logo { position: relative; }
+.logo-crt-face { width: 100%; }
+body:not(.quiet) .intro-logo .iri-logo,
+body:not(.quiet) .small-brand .iri-logo {
+  -webkit-mask-image: var(--logo-rows);
+  mask-image: var(--logo-rows);
+}
+body:not(.quiet) .logo-crt-face,
+body:not(.quiet) .intro-logo > .iri-logo,
+body:not(.quiet) .small-brand {
+  filter: var(--logo-shadows);
+}
+body:not(.quiet):not(.reduce-motion) .logo-on-air .logo-crt-face {
+  animation: logo-mistracking 7s infinite;
+}
+@keyframes logo-mistracking {
+  0%, 90%, 94%, 100% {
+    transform: none;
+    clip-path: inset(0 -12px);
+    filter: var(--logo-shadows);
+  }
+  91% {
+    transform: translateX(-7px) skewX(-6deg);
+    clip-path: inset(0 -12px);
+    filter: drop-shadow(-9px 0 0 var(--logo-red)) drop-shadow(7px 0 0 var(--logo-cyan));
+  }
+  92% { transform: translateX(5px); clip-path: inset(30% -12px 40%); }
+  93% { transform: translateX(-2px); clip-path: inset(0 -12px); }
+}
+/* Keep the header's small letter counters clear at its fixed 44–65 px width. */
+.small-brand {
+  --logo-split: 1px;
+  --logo-rows: repeating-linear-gradient(to bottom, #000 0 1.5px, rgb(0 0 0 / 78%) 1.5px 2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not(.quiet) .logo-crt-face { animation: none !important; }
+}
+@media print, (forced-colors: active) {
+  .intro-logo .logo-crt-face, .intro-logo .iri-logo, .small-brand, .small-brand .iri-logo {
+    animation: none !important;
+    filter: none !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+  }
+}

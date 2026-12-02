@@ -1,0 +1,26 @@
+[data-interface-reveal].interface-pending { opacity: 0; }
+[data-interface-reveal].is-booting { position: relative; isolation: isolate; }
+.interface-pixels {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.reveal-rest { color: transparent; text-shadow: none; }
+.reveal-caret::after {
+  content: '';
+  position: absolute;
+  width: .38em;
+  height: .1em;
+  margin-top: 1.04em;
+  background: currentColor;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce), print {
+  [data-interface-reveal].interface-pending { opacity: 1; }
+  .interface-pixels, .reveal-caret::after { display: none; }
+  .reveal-rest { color: inherit; }
+}
